@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firebase Auth with Validation</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+      }
+      .auth-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        width: 350px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #1c1e21;
+        margin-bottom: 1.5rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #4b4f56;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #dddfe2;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 1rem;
+      }
+
+      /* Password Requirements Styling */
+      .requirements {
+        margin: -5px 0 15px 0;
+        padding: 0;
+        list-style: none;
+        font-size: 0.8rem;
+        color: #606770;
+      }
+      .requirements li {
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+      }
+      .requirements li::before {
+        content: "•";
+        margin-right: 8px;
+        color: #bec3c9;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        background: #1877f2;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: bold;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: #166fe5;
+      }
+
+      .toggle-text {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 0.9rem;
+        color: #606770;
+      }
+      .toggle-text span {
+        color: #1877f2;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      #statusMsg {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 0.85rem;
+        min-height: 1.2rem;
+        font-weight: 500;
+      }
+      .error {
+        color: #fa3e3e;
+      }
+      .success {
+        color: #42b72a;
+      }
+
+      #logoutBtn {
+        background: #f02849;
+        margin-top: 10px;
+      }
+      .hidden {
+        display: none;
+      }
+
+      .valid {
+        color: #42b72a !important; /* Green */
+        font-weight: bold;
+      }
+      .valid::before {
+        content: "✓" !important; /* Change bullet to checkmark */
+        color: #42b72a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-card">
+      <h2 id="formTitle">Create Account</h2>
+
+      <div id="authInputs">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="name@example.com" />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" />
+
+        <ul class="requirements">
+          <li id="reqLength">At least 8 characters long</li>
+          <li id="reqUpper">At least one uppercase letter (A-Z)</li>
+          <li id="reqNumber">At least one number (0-9)</li>
+        </ul>
+
+        <button id="submitBtn">Sign Up</button>
+
+        <p class="toggle-text" id="toggleWrapper">
+          Already have an account? <span id="toggleMode">Log In</span>
+        </p>
+      </div>
+
+      <div id="userInfo" class="hidden">
+        <p style="text-align: center">
+          Signed in as:<br /><strong id="userDisplay"></strong>
+        </p>
+        <button id="logoutBtn">Log Out</button>
+      </div>
+
+      <p id="statusMsg"></p>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

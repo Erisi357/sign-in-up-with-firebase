@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 100px; background: #f0f2f5; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        button { width: 100%; padding: 10px; background: #ff4d4d; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome!</h1>
+        <p>You are logged in as:</p>
+        <p><strong id="userEmail">Loading...</strong></p>
+        <button id="logoutBtn">Log Out</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // PASTE YOUR CONFIG HERE TOO
+        const firebaseConfig = {
+            apiKey: "AIzaSyBo4ahCB7MDwe5NkPaFnyOzz5TNkSL9zhY",
+            authDomain: "sign-in-up-test-22b91.firebaseapp.com",
+            projectId: "sign-in-up-test-22b91",
+            storageBucket: "sign-in-up-test-22b91.firebasestorage.app",
+            messagingSenderId: "163741698639",
+            appId: "1:163741698639:web:0db6941cca60d526edf83a"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Check if user is actually logged in
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('userEmail').innerText = user.email;
+            } else {
+                // If NO user is found, kick them back to the login page
+                window.location.href = "index.html";
+            }
+        });
+
+        // Logout logic
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            signOut(auth).then(() => {
+                window.location.href = "index.html";
+            });
+        });
+    </script>
+</body>
+</html>
